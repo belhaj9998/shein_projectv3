@@ -1,0 +1,67 @@
+// 1. إعدادات الاتصال بقاعدة البيانات
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id          Int              @id @default(autoincrement())
+  name        String?
+  phone       String
+  username    String           @unique
+  password    String
+  exist       Boolean
+  permissions UserPermission[]
+}
+
+model Permission {
+  id    Int              @id @default(autoincrement())
+  name  String           @unique
+  code  String           @unique
+  users UserPermission[]
+}
+
+model UserPermission {
+  userId       Int
+  permissionId Int
+  user         User       @relation(fields: [userId], references: [id])
+  permission   Permission @relation(fields: [permissionId], references: [id])
+
+  @@id([userId, permissionId])
+}
+
+model Shipment {
+  id            Int            @id @default(autoincrement())
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  customerPhone String
+  address       String
+  customerName  String
+  weight        Int?
+  trackingCode  String?
+  orderPrice    Float?
+  shippingCost  Float?
+  exist         Boolean
+  status        ShipmentStatus @default(UNDER_REVIEW)
+}
+
+enum ShipmentStatus {
+  UNDER_REVIEW // Order under review
+  CONFIRMED // Order confirmed
+  PROCESSING // Processing at SHEIN
+  SHIPPED_FROM_ORIGIN // Shipped from origin country
+  IN_UAE // Arrived in UAE
+  TO_LIBYA // In transit to Libya
+  IN_LIBYA // Arrived in Libya
+  IN_TRIPOLI // Arrived in Tripoli
+  CUSTOMS_CLEARANCE // Under customs clearance
+  CUSTOMS_CLEARED // Customs cleared
+  AT_WAREHOUSE // Arrived at warehouse
+  WITH_COURIER // Handed to delivery company
+  OUT_FOR_DELIVERY // Out for delivery
+  DELIVERED
+}
