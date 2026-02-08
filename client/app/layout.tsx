@@ -1,4 +1,8 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import ReduxProvider from "@/lib/provider/ReduxProvide";
+import Wrapper from "./wrapper";
 import { ThemeProvider } from "next-themes";
 
 export default function DashboardLayout({
@@ -9,9 +13,13 @@ export default function DashboardLayout({
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning>
       <body>
-        <ThemeProvider attribute="class" enableSystem defaultTheme="system">
-          <main>{children}</main>
-        </ThemeProvider>
+        <ReduxProvider>
+          <ThemeProvider attribute="class" enableSystem defaultTheme="system">
+            <Wrapper>
+              <main>{children}</main>
+            </Wrapper>
+          </ThemeProvider>
+        </ReduxProvider>
       </body>
     </html>
   );
