@@ -19,6 +19,7 @@ import {
   Search,
   Shield,
 } from "lucide-react";
+import { LogoIcon } from "../logo";
 
 interface SidebarLinkProps {
   href: string;
@@ -41,7 +42,7 @@ const SidebarLink = ({
         className={`relative flex items-center gap-3 px-4 py-3.5 mx-3 rounded-xl 
           transition-all duration-300 ${
             isActive
-              ? "bg-sidebar-primary text-sidebar-primary-foreground shadow-lg"
+              ? "bg-sidebar-primary text-sidebar-primary-foreground "
               : "text-sidebar-foreground/60 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
           } ${isCollapsed ? "justify-center px-2" : ""}`}
       >
@@ -58,7 +59,7 @@ const SidebarLink = ({
         )}
 
         {isActive && !isCollapsed && (
-          <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-8 bg-sidebar-primary-foreground rounded-r-full shadow-[0_0_15px_rgba(255,255,255,0.5)]" />
+          <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-8 bg-sidebar-primary-foreground rounded-r-full " />
         )}
 
         {isCollapsed && (
@@ -96,7 +97,7 @@ const Sidebar = ({ isMobile = false }: SidebarProps) => {
   };
 
   const allMenuItems = [
-    { href: "/", icon: LayoutDashboard, label: "الرئيسية" },
+    { href: "/dashboard", icon: LayoutDashboard, label: "الرئيسية" },
     { href: "/department", icon: BookOpen, label: "الأقسام" },
     { href: "/student", icon: Users, label: "الطلاب" },
     { href: "/course", icon: GraduationCap, label: "الدورات" },
@@ -111,8 +112,8 @@ const Sidebar = ({ isMobile = false }: SidebarProps) => {
       // 🔥 تعديل 4: تغيير الكلاسات بناءً على الوضع
       // إذا كان موبايل: نلغي التثبيت (relative) ونأخذ العرض الكامل (w-full)
       // إذا كان كمبيوتر: نستخدم التثبيت (fixed) والعرض المحدد
-      className={`${isMobile ? "relative w-full h-full" : "fixed right-0 top-0 h-screen"} 
-      bg-sidebar text-sidebar-foreground transition-all duration-500 ease-in-out z-50 border-l border-sidebar-border shadow-2xl 
+      className={`${isMobile ? "relative w-full h-full "  : "fixed right-0 top-0 h-screen "} 
+      bg-sidebar text-sidebar-foreground transition-all duration-500 ease-in-out z-50 border-l border-sidebar-border  
       ${isCollapsed ? "w-20" : "w-72"}`}
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-10">
@@ -133,15 +134,15 @@ const Sidebar = ({ isMobile = false }: SidebarProps) => {
               className="relative group"
               onClick={!isMobile ? toggleSidebar : undefined}
             >
-              <div className="absolute inset-0 bg-sidebar-primary rounded-xl blur-md group-hover:blur-lg transition-all duration-300 opacity-50" />
-              <div className="relative w-11 h-11 bg-sidebar-primary rounded-xl flex items-center justify-center border border-sidebar-primary-foreground/20 shadow-xl cursor-pointer text-sidebar-primary-foreground">
-                <GraduationCap size={24} />
+              <div className="absolute inset-0 bg-sidebar-foreground rounded-xl blur-md group-hover:blur-lg transition-all duration-300 opacity-50" />
+              <div className="relative w-11 h-11 bg-sidebar-foreground rounded-xl flex items-center justify-center border border-sidebar-primary-foreground/20 cursor-pointer text-sidebar-primary-foreground">
+                <LogoIcon />
               </div>
             </div>
             {!isCollapsed && (
               <div className="flex flex-col">
                 <span className="font-bold text-lg tracking-tight leading-none bg-gradient-to-l from-sidebar-foreground to-sidebar-foreground/60 bg-clip-text text-transparent">
-                  نظام الطلاب
+                نظام إدارة الشحنات
                 </span>
               </div>
             )}
@@ -153,13 +154,13 @@ const Sidebar = ({ isMobile = false }: SidebarProps) => {
           <div className="px-6 mb-8">
             <div className="relative group">
               <Search
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-sidebar-foreground/40 group-focus-within:text-sidebar-primary transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-sidebar-foreground/40 group-focus-within:text-sidebar-foreground transition-colors"
                 size={16}
               />
               <input
                 type="text"
                 placeholder="بحث..."
-                className="w-full bg-sidebar-accent/50 border border-sidebar-border rounded-xl py-2.5 pr-10 pl-4 text-sm focus:outline-none focus:border-sidebar-primary/50 focus:bg-sidebar-accent transition-all placeholder:text-sidebar-foreground/30 text-sidebar-foreground"
+                className="w-full bg-sidebar-accent/50 border border-sidebar-border rounded-xl py-2.5 pr-10 pl-4 text-sm focus:outline-none focus:border-sidebar-foreground/60 focus:bg-sidebar-accent transition-all placeholder:text-sidebar-foreground/30 text-sidebar-foreground"
               />
             </div>
           </div>

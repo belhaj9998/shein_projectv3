@@ -47,7 +47,7 @@ const Navbar = () => {
                 <SheetContent
                   side="right"
                   onOpenAutoFocus={(e) => e.preventDefault()}
-                  className="p-0 w-[280px] bg-transparent border-none shadow-none text-transparent "
+                  className="transition-all duration-300 ease-in-out p-0 w-[280px] bg-transparent border-none shadow-none text-transparent "
                 >
                   <SheetTitle className="hidden">القائمة الجانبية</SheetTitle>
 

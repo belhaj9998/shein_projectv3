@@ -88,7 +88,7 @@ export default function HeroSection() {
               <div className="text-center sm:mx-auto lg:mr-auto lg:mt-0">
                 <AnimatedGroup variants={transitionVariants}>
                   <Link
-                    href="#link"
+                    href="/dashboard"
                     className="hover:bg-background dark:hover:border-t-border bg-muted group mx-auto flex w-fit items-center gap-4 rounded-full border p-1 pl-4 shadow-md shadow-zinc-950/5 transition-colors duration-300 dark:border-t-white/5 dark:shadow-zinc-950"
                   >
                     <span className="text-foreground text-sm">
@@ -152,7 +152,7 @@ export default function HeroSection() {
                       size="lg"
                       className="rounded-xl px-5 text-base"
                     >
-                      <Link href="#link">
+                      <Link href="/dashboard">
                         <span className="text-nowrap">ابــــدأ الآن</span>
                       </Link>
                     </Button>
@@ -164,7 +164,7 @@ export default function HeroSection() {
                     variant="ghost"
                     className="h-10.5 rounded-xl px-5"
                   >
-                    <Link href="#link">
+                    <Link href="/dashboard">
                       <span className="text-nowrap">تواصل معنا</span>
                     </Link>
                   </Button>
@@ -210,10 +210,10 @@ export default function HeroSection() {
           <div className="group relative m-auto max-w-5xl px-6">
             <div className="absolute inset-0 z-10 flex scale-95 items-center justify-center opacity-0 duration-500 group-hover:scale-100 group-hover:opacity-100">
               <Link
-                href="/"
+                href="/dashboard"
                 className="block text-sm duration-150 hover:opacity-75"
               >
-                <span> Meet Our Customers</span>
+                <span> يثقون بنا</span>
 
                 <ChevronRight className="ml-1 inline-block size-3" />
               </Link>

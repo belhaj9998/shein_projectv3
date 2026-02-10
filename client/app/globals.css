@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "shadcn/tailwind.css";
+@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -127,4 +128,39 @@
     width: 100vw;
     position: relative;
   }
+}
+
+/* 1. تعريف حركة الدخول (من اليمين لليسار) */
+@keyframes mobile-slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* 2. تعريف حركة الخروج (من اليسار ليمين) */
+@keyframes mobile-slide-out {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* 3. الكلاس السحري الذي سنستخدمه */
+/* data-state="open": هذا الكلاس يضيفه Shadcn تلقائياً عند الفتح */
+.mobile-sheet-animation[data-state="open"] {
+  animation: mobile-slide-in 0.5s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+}
+
+/* data-state="closed": هذا الكلاس يضيفه Shadcn عند الإغلاق */
+.mobile-sheet-animation[data-state="closed"] {
+  animation: mobile-slide-out 0.4s ease-in forwards !important;
 }

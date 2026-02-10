@@ -60,7 +60,7 @@ export default function ShipmentsTable() {
             <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <input
               type="text"
-              placeholder="بحث برقم الشحنة..."
+              placeholder="بحث برقم الهاتف..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="h-10 w-full rounded-md border border-input bg-background pr-9 pl-4 text-sm outline-none focus:ring-2 focus:ring-ring"
