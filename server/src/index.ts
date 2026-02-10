@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import { config } from "./config/app.config";
 import { loggerMiddleware } from "./middleware/loggerMiddleware";
-import shipmentRoutes from "./routes/shipmentRoutes";
+import shipmentRoute from "./route/shipmentRoute";
 
 const app = express();
 
@@ -12,7 +12,7 @@ app.use(express.json());
 app.use(loggerMiddleware);
 
 // Routes
-app.use("/shipments", shipmentRoutes);
+app.use("/shipments", shipmentRoute);
 
 //
 
@@ -21,6 +21,7 @@ app.get("/", (req, res) => {
 });
 
 const PORT = config.port;
+
 
 app.listen(Number(PORT), "0.0.0.0", () => {
   console.log(`http://localhost:${PORT}`);

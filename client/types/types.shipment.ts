@@ -1,4 +1,4 @@
-export type shipmentStatus =
+export type ShipmentStatus =
   | "UNDER_REVIEW"
   | "CONFIRMED"
   | "PROCESSING"
@@ -23,7 +23,7 @@ export interface Shipment {
   weight?: number;
   orderPrice?: number;
   shippingCost?: number;
-  status: shipmentStatus;
+  status: ShipmentStatus;
 }
 
 export interface ShipmentState {
@@ -41,7 +41,7 @@ export interface CreateShipmentDto {
   weight?: number;
   orderPrice?: number;
   shippingCost?: number;
-  status: shipmentStatus;
+  status: ShipmentStatus;
   
 }
 
@@ -53,5 +53,5 @@ export interface UpdateShipmentDto {
   weight?: number;
   orderPrice?: number;
   shippingCost?: number;
-  status?: shipmentStatus;
+  status?: ShipmentStatus;
 }

@@ -57,12 +57,10 @@ const SidebarLink = ({
           </span>
         )}
 
-        {/* Active Indicator Glow - باستخدام ألوان الـ Foreground */}
         {isActive && !isCollapsed && (
           <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-8 bg-sidebar-primary-foreground rounded-r-full shadow-[0_0_15px_rgba(255,255,255,0.5)]" />
         )}
 
-        {/* Tooltip for collapsed mode - باستخدام ألوان الـ Popover */}
         {isCollapsed && (
           <div className="absolute left-full ml-4 px-3 py-2 bg-popover text-popover-foreground text-xs rounded-md border border-border opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 whitespace-nowrap z-50 shadow-md">
             {label}
@@ -73,16 +71,25 @@ const SidebarLink = ({
   );
 };
 
-const Sidebar = () => {
+// 🔥 تعديل 1: تعريف الواجهة (Interface) لكي يفهم المكون الخاصية الجديدة
+interface SidebarProps {
+  isMobile?: boolean;
+}
+
+// 🔥 تعديل 2: استقبال الخاصية isMobile مع قيمة افتراضية false
+const Sidebar = ({ isMobile = false }: SidebarProps) => {
   const dispatch = useAppDispatch();
   const pathname = usePathname();
-  const isCollapsed = useAppSelector(
+
+  // نسمي المتغير القادم من الريدكس بـ globalIsCollapsed للتمييز
+  const globalIsCollapsed = useAppSelector(
     (state) => state.global.isSidebarCollapsed,
   );
-  //     onst user = useAppSelector((state) => state.auth.user);
-  //   const userPermissions = user?.permissions ?? [];
 
-  // const hasPermission = (code: string) => userPermissions.includes(code);
+  // 🔥 تعديل 3: المنطق الذكي
+  // إذا كنا في الموبايل (isMobile=true)، نجبر الحالة أن تكون "مفتوحة" (false)
+  // وإلا نستخدم حالة الريدكس الطبيعية
+  const isCollapsed = isMobile ? false : globalIsCollapsed;
 
   const toggleSidebar = () => {
     dispatch(setIsSidebarCollapsed(!isCollapsed));
@@ -98,26 +105,34 @@ const Sidebar = () => {
     { href: "/permission", icon: Shield, label: "الصلاحيات" },
     { href: "/setting", icon: Settings, label: "ضبط" },
   ];
-  // const menuItems = allMenuItems.filter((item) => hasPermission(item.permission));
+
   return (
     <aside
-      className={`fixed right-0 top-0 h-screen bg-sidebar text-sidebar-foreground transition-all duration-500 ease-in-out z-50 border-l border-sidebar-border shadow-2xl ${
-        isCollapsed ? "w-20" : "w-72"
-      }`}
+      // 🔥 تعديل 4: تغيير الكلاسات بناءً على الوضع
+      // إذا كان موبايل: نلغي التثبيت (relative) ونأخذ العرض الكامل (w-full)
+      // إذا كان كمبيوتر: نستخدم التثبيت (fixed) والعرض المحدد
+      className={`${isMobile ? "relative w-full h-full" : "fixed right-0 top-0 h-screen"} 
+      bg-sidebar text-sidebar-foreground transition-all duration-500 ease-in-out z-50 border-l border-sidebar-border shadow-2xl 
+      ${isCollapsed ? "w-20" : "w-72"}`}
     >
-      {/* Background Decor - جعلت الشفافية أقل لتناسب الثيم العام */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-10">
         <div className="absolute -top-24 -right-24 w-64 h-64 bg-sidebar-primary rounded-full blur-[100px]" />
         <div className="absolute bottom-48 -left-24 w-48 h-48 bg-sidebar-primary rounded-full blur-[80px]" />
       </div>
 
-      <div className="relative h-full flex flex-col z-10">
+      <div className="relative h-full flex flex-col z-10 w-full">
+        {" "}
+        {/* أضفنا w-full هنا أيضاً للأمان */}
         {/* Logo Section */}
         <div className="p-6 mb-4">
           <div
+            // جعلنا اللوجو يستجيب للضغط فقط في الكمبيوتر (!isMobile)
             className={`flex items-center gap-3 transition-all duration-500 ${isCollapsed ? "justify-center" : ""}`}
           >
-            <div className="relative group" onClick={toggleSidebar}>
+            <div
+              className="relative group"
+              onClick={!isMobile ? toggleSidebar : undefined}
+            >
               <div className="absolute inset-0 bg-sidebar-primary rounded-xl blur-md group-hover:blur-lg transition-all duration-300 opacity-50" />
               <div className="relative w-11 h-11 bg-sidebar-primary rounded-xl flex items-center justify-center border border-sidebar-primary-foreground/20 shadow-xl cursor-pointer text-sidebar-primary-foreground">
                 <GraduationCap size={24} />
@@ -132,16 +147,8 @@ const Sidebar = () => {
             )}
           </div>
         </div>
-
-        {/* Toggle Button - يستخدم ألوان الـ Primary ليكون واضحاً */}
-        <button
-          onClick={toggleSidebar}
-          className="absolute -left-3 top-24 w-7 h-7 bg-sidebar-primary text-sidebar-primary-foreground rounded-full flex items-center justify-center border-2 border-sidebar hover:opacity-90 transition-all cursor-pointer shadow-lg z-20"
-        >
-          {isCollapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
-        </button>
-
-        {/* Search Bar - يستخدم ألوان الـ Input و الـ Muted */}
+        {/* الزر القديم محذوف أو معلق كما طلبت */}
+        {/* Search Bar */}
         {!isCollapsed && (
           <div className="px-6 mb-8">
             <div className="relative group">
@@ -157,7 +164,6 @@ const Sidebar = () => {
             </div>
           </div>
         )}
-
         {/* Navigation Section */}
         <div className="flex-1 overflow-y-auto overflow-x-hidden py-2 space-y-1 custom-scrollbar">
           {!isCollapsed && (
@@ -180,7 +186,6 @@ const Sidebar = () => {
             </p>
           )}
         </div>
-
         {/* User Profile / Footer Section */}
         <div className="p-4 mt-auto">
           <div
@@ -237,6 +242,5 @@ const Sidebar = () => {
     </aside>
   );
 };
-
 
 export default Sidebar;

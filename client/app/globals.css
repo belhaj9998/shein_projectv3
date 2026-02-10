@@ -121,5 +121,10 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* هذا يمنع الصفحة من التحرك يميناً ويساراً نهائياً */
+    overflow-x: hidden;
+    /* تأكد أن العرض لا يتجاوز الشاشة */
+    width: 100vw;
+    position: relative;
   }
 }

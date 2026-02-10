@@ -1,13 +1,29 @@
-"use client";
-
-
+import DashboardStats from "@/components/statusCards/statusCards";
+import ShipmentsTable from "@/components/shipmentTaple/shipmentTaple";
 
 export default function DashboardPage() {
-    return (
-        <div className="p-4">
-            <h1 className="text-2xl font-bold mb-4">لوحة التحكم</h1>
-            <p>مرحبًا بك في لوحة التحكم الخاصة بك! هنا يمكنك إدارة إعدادات حسابك، عرض الإحصائيات، ومراقبة نشاطك.</p>
+  return (
+    <div dir="rtl" className="flex-1 space-y-8 p-8 pt-6">
+      {/* 1. قسم العنوان والترحيب */}
+      <div className="flex items-center justify-between space-y-2">
+        <div>
+          <h2 className="text-3xl font-bold tracking-tight text-foreground">
+            لوحة التحكم
+          </h2>
+          <p className="text-muted-foreground">
+            مرحباً بك، إليك ملخص لحالة شحناتك والعمليات الأخيرة.
+          </p>
         </div>
-    );
 
+        {/* زر إضافي (اختياري) مثلاً: تحديث البيانات */}
+        {/* <Button>تحديث</Button> */}
+      </div>
+
+      {/* 2. قسم الإحصائيات (البطاقات الأربعة) */}
+      <DashboardStats />
+
+      {/* 3. قسم الجدول (البحث والفلتر والبيانات) */}
+      <ShipmentsTable />
+    </div>
+  );
 }
