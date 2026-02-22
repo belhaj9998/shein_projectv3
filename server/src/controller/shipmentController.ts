@@ -11,7 +11,7 @@ export const getAllShipments = async (req: Request, res: Response) => {
         createdAt: "desc",
       },
     });
-    return res.status(200).json({ allShipments });
+    return res.status(200).json(allShipments);
   } catch (error) {
     return res.status(500).json({ error: "there no shipments" });
   }
@@ -32,27 +32,35 @@ export const getShipmentByPhone = async (req: Request, res: Response) => {
         createdAt: "desc",
       },
     });
-    return res.status(200).json({ shipment });
+    return res.status(200).json(shipment);
   } catch (error) {
     return res.status(500).json({ error: "Failed to fetch shipment by phone" });
   }
 };
 
 export const CreateShipment = async (req: Request, res: Response) => {
-  const { customerPhone, orderPrice, trackingCode, address, customerName } =
-    req.body;
+  const {
+    customerPhone,
+    orderPrice,
+    trackingCode,
+    address,
+    customerName,
+    itemsCount,
+  } = req.body;
   if (
     !customerPhone ||
     !orderPrice ||
     !trackingCode ||
     !address ||
-    !customerName
+    !customerName||
+    !itemsCount
   ) {
     return res.status(400).json({ error: "All fields are required" });
   }
   try {
     const newShipment = await prisma.shipment.create({
       data: {
+        itemsCount,
         customerPhone,
         orderPrice,
         trackingCode,
@@ -75,6 +83,7 @@ export const updateShipment = async (req: Request, res: Response) => {
 
   // 2. استخراج البيانات (أضفنا status لأنه مهم في التحديث)
   const {
+    itemsCount,
     customerPhone,
     orderPrice,
     trackingCode,
@@ -91,6 +100,7 @@ export const updateShipment = async (req: Request, res: Response) => {
         id: parseInt(id), // ✅ طريقة البشمهندس (ممتازة)
       },
       data: {
+        itemsCount,
         customerPhone,
         trackingCode,
         address,
@@ -101,10 +111,7 @@ export const updateShipment = async (req: Request, res: Response) => {
         weight: weight ? Number(weight) : undefined,
       },
     });
-    return res.status(200).json({
-      message: "Shipment updated successfully",
-      updatedShipment,
-    });
+    return res.status(200).json(updatedShipment);
   } catch (error) {
     console.error(error);
     return res.status(500).json({ error: "Failed to update shipment" });

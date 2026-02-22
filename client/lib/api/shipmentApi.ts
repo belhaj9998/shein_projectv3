@@ -37,9 +37,13 @@ export const shipmentApi = {
     if (!response.ok) {
       throw new Error("فشل في إنشاء الشحنة");
     }
-    return response.json();
+
+    // ✅ طريقة البشمهندس (استخراج البيانات النظيفة)
+    const result = await response.json();
+    return result.newShipment || result;
   },
 
+  
   async updateShipment(id: number, data: UpdateShipmentDto): Promise<Shipment> {
     const response = await fetch(`${API_URL}/${id}`, {
       method: "PUT",

@@ -1,5 +1,5 @@
-import DashboardStats from "@/components/statusCards/statusCards";
 import ShipmentsTable from "@/components/shipmentTaple/shipmentTaple";
+import DashboardStats from "@/components/statusCards/statusCards";
 
 export default function DashboardPage() {
   return (

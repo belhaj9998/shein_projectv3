@@ -45,6 +45,7 @@ model Shipment {
   trackingCode  String?
   orderPrice    Float?
   shippingCost  Float?
+  itemsCount    Int?
   exist         Boolean
   status        ShipmentStatus @default(UNDER_REVIEW)
 }
