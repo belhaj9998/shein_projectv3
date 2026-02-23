@@ -58,7 +58,8 @@ export interface CreateShipmentDto {
   weight?: number;
   orderPrice?: number;
   shippingCost?: number;
-  itemsCount?:number
+  itemsCount?: number;
+  exist: boolean;
   status: ShipmentStatus;
 }
 
@@ -70,6 +71,7 @@ export interface UpdateShipmentDto {
   weight?: number;
   orderPrice?: number;
   shippingCost?: number;
-  itemsCount?:number
+  itemsCount?: number;
+  exist?: boolean;
   status?: ShipmentStatus;
 }

@@ -55,6 +55,7 @@ export default function ShipmentTaple() {
   const [editOrderPrice, setEditOrderPrice] = useState<number | "">("");
   const [editTrackingCode, setEditTrackingCode] = useState("");
   const [editShippingCost, setEditShippingCost] = useState<number | "">("");
+  const [editItemsCount, setEditItemsCount] = useState<number | "">("");
   const [editStatus, setEditStatus] = useState<ShipmentStatus>();
   const [editingShipmentId, setEditingShipmentId] = useState<number | null>(
     null,
@@ -139,7 +140,8 @@ export default function ShipmentTaple() {
       !newCustomerPhone ||
       !newAddress ||
       !newTrackingCode ||
-      !newOrderPrice
+      !newOrderPrice ||
+      !newItemsCount
     ) {
       alert("يرجى ملء جميع الحقول المطلوبة");
       return;
@@ -155,6 +157,8 @@ export default function ShipmentTaple() {
           orderPrice: Number(newOrderPrice),
           trackingCode: newTrackingCode,
           shippingCost: newShippingCost ? Number(newShippingCost) : undefined,
+          itemsCount: newItemsCount ? Number(newItemsCount) : undefined,
+          exist: true,
           status: newStatus,
         }),
       ).unwrap();
@@ -166,6 +170,7 @@ export default function ShipmentTaple() {
       setNewOrderPrice("");
       setNewTrackingCode("");
       setNewShippingCost("");
+      setNewItemsCount("");
       setNewStatus("UNDER_REVIEW");
 
       alert("تم إنشاء الشحنة بنجاح!");
@@ -183,6 +188,7 @@ export default function ShipmentTaple() {
     setEditShippingCost(shipment.shippingCost || "");
     setEditTrackingCode(shipment.trackingCode || "");
     setEditWeight(shipment.weight || "");
+    setEditItemsCount(shipment.itemsCount || "");
     setEditStatus(shipment.status);
   };
 
@@ -204,6 +210,7 @@ export default function ShipmentTaple() {
             orderPrice: Number(editOrderPrice),
             shippingCost: Number(editShippingCost),
             trackingCode: editTrackingCode,
+            itemsCount: Number(editItemsCount),
             weight: Number(editWeight),
             status: editStatus,
           },
@@ -447,6 +454,23 @@ export default function ShipmentTaple() {
                     placeholder="0.00"
                   />
                 </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-foreground">
+                    عدد القطع طلبية *
+                  </label>
+                  <input
+                    type="number"
+                    required
+                    value={newItemsCount}
+                    onChange={(e) =>
+                      setNewItemsCount(
+                        e.target.value ? Number(e.target.value) : "",
+                      )
+                    }
+                    className="w-full bg-background border border-input px-3 py-2 rounded-lg focus:ring-2 focus:ring-primary outline-none"
+                    placeholder="0.00"
+                  />
+                </div>
 
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-foreground">
@@ -600,6 +624,19 @@ export default function ShipmentTaple() {
                           {/* أضف باقي الحالات التي تحتاجها في التعديل هنا */}
                         </select>
                       </td>
+                       <td className="p-4 text-center">
+                        <select
+                          value={editStatus}
+                          onChange={(e) =>
+                            setEditStatus(e.target.value as ShipmentStatus)
+                          }
+                          className="w-full bg-background border border-input text-foreground px-2 py-1 rounded text-sm focus:ring-1 focus:ring-ring text-center"
+                        >
+                          <option value="UNDER_REVIEW">قيد المراجعة</option>
+                          <option value="DELIVERED">تم التسليم</option>
+                          {/* أضف باقي الحالات التي تحتاجها في التعديل هنا */}
+                        </select>
+                      </td>
                       <td className="p-4">
                         <div className="flex justify-center items-center gap-2">
                           <button
@@ -653,7 +690,7 @@ export default function ShipmentTaple() {
                     {/* الإجمالي */}
                     <td className="p-4">
                       <div className="font-medium text-foreground">
-                        قطعة {shipment.itemsCount}
+                         {shipment.itemsCount} 
                       </div>
                     </td>
                     <td className="p-4">

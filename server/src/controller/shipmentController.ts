@@ -52,7 +52,7 @@ export const CreateShipment = async (req: Request, res: Response) => {
     !orderPrice ||
     !trackingCode ||
     !address ||
-    !customerName||
+    !customerName ||
     !itemsCount
   ) {
     return res.status(400).json({ error: "All fields are required" });
