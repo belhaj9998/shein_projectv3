@@ -10,7 +10,7 @@ const pool = new Pool({
     connectionTimeoutMillis: 2000,*/
 })
 
-const adapter = new PrismaPg(pool)
+const adapter = new PrismaPg(pool as any)
 
 const prisma = new PrismaClient({ adapter })
 

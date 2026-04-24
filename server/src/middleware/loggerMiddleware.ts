@@ -5,3 +5,4 @@ export const loggerMiddleware = (req: Request, res: Response, next: NextFunction
     console.log(`[${timestamp}] ${req.method} ${req.url}`);
     next();
 };
+

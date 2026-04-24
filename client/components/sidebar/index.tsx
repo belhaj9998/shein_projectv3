@@ -98,10 +98,10 @@ const Sidebar = ({ isMobile = false }: SidebarProps) => {
 
   const allMenuItems = [
     { href: "/dashboard", icon: LayoutDashboard, label: "الرئيسية" },
-    { href: "/department", icon: BookOpen, label: "الأقسام" },
-    { href: "/student", icon: Users, label: "الطلاب" },
-    { href: "/course", icon: GraduationCap, label: "الدورات" },
-    { href: "/enrollment", icon: ClipboardList, label: "التسجيل" },
+    { href: "/department", icon: BookOpen, label: "الشحنات" },
+    { href: "/student", icon: Users, label: "العملاء" },
+    { href: "/course", icon: GraduationCap, label: "حاسبة الشحن" },
+    { href: "/enrollment", icon: ClipboardList, label: "الدولار" },
     { href: "/user", icon: CircleUser, label: "المستخدمين" },
     { href: "/permission", icon: Shield, label: "الصلاحيات" },
     { href: "/setting", icon: Settings, label: "ضبط" },
@@ -112,7 +112,7 @@ const Sidebar = ({ isMobile = false }: SidebarProps) => {
       // 🔥 تعديل 4: تغيير الكلاسات بناءً على الوضع
       // إذا كان موبايل: نلغي التثبيت (relative) ونأخذ العرض الكامل (w-full)
       // إذا كان كمبيوتر: نستخدم التثبيت (fixed) والعرض المحدد
-      className={`${isMobile ? "relative w-full h-full "  : "fixed right-0 top-0 h-screen "} 
+      className={`${isMobile ? "relative w-full h-full " : "fixed right-0 top-0 h-screen "} 
       bg-sidebar text-sidebar-foreground transition-all duration-500 ease-in-out z-50 border-l border-sidebar-border  
       ${isCollapsed ? "w-20" : "w-72"}`}
     >
@@ -142,7 +142,7 @@ const Sidebar = ({ isMobile = false }: SidebarProps) => {
             {!isCollapsed && (
               <div className="flex flex-col">
                 <span className="font-bold text-lg tracking-tight leading-none bg-gradient-to-l from-sidebar-foreground to-sidebar-foreground/60 bg-clip-text text-transparent">
-                نظام إدارة الشحنات
+                  نظام إدارة الشحنات
                 </span>
               </div>
             )}

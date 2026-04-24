@@ -61,6 +61,11 @@ export default function ShipmentTaple() {
     null,
   );
 
+  // حالة للتحكم في ظهور نافذة التعديل المنبثقة
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  // حالة لمعرفة أي قائمة (ثلاث نقاط) مفتوحة حالياً
+  const [openMenuId, setOpenMenuId] = useState<number | null>(null);
+
   useEffect(() => {
     dispatch(fetchAllShipments());
   }, [dispatch]);
@@ -190,11 +195,17 @@ export default function ShipmentTaple() {
     setEditWeight(shipment.weight || "");
     setEditItemsCount(shipment.itemsCount || "");
     setEditStatus(shipment.status);
+
+    setIsEditModalOpen(true); // نفتح النافذة
+    setOpenMenuId(null); // نقفل قائمة الثلاث نقاط
   };
 
   const cancelEdit = () => {
     setEditingShipmentId(null);
     setEditStatus(undefined);
+
+    // 
+    setIsEditModalOpen(false)
   };
 
   const handleUpdateShipment = async (id: number) => {
@@ -261,7 +272,7 @@ export default function ShipmentTaple() {
     if (statusFilter === "ALL") return true;
     return shipment.status === statusFilter;
   });
-  return (
+ return (
     // استخدمنا bg-background و text-foreground بدلاً من الألوان الثابتة
     <div className="w-full space-y-4 p-0 md:p-0 bg-background text-foreground min-h-screen">
       {/* ========================================= */}
@@ -277,7 +288,6 @@ export default function ShipmentTaple() {
         </div>
 
         {/* ب. منطقة البحث والأزرار (وضعناها داخل form لكي يعمل الـ Enter) */}
-        {/* ب. منطقة البحث + الفلتر + الأزرار */}
         <form
           onSubmit={handleSearch}
           className="flex flex-wrap items-center gap-3 w-full md:w-auto"
@@ -293,7 +303,7 @@ export default function ShipmentTaple() {
             />
           </div>
 
-          {/* 2. فلتر الحالات (الجديد ✨) */}
+          {/* 2. فلتر الحالات */}
           <div className="relative w-full md:w-auto">
             <select
               value={statusFilter}
@@ -350,8 +360,9 @@ export default function ShipmentTaple() {
           </button>
         </form>
       </div>
+
       {/* ========================================= */}
-      {/* 3. نافذة إنشاء شحنة جديدة (Create Modal) */}
+      {/* 2. نافذة إنشاء شحنة جديدة (Create Modal) */}
       {/* ========================================= */}
       {newCreateModel && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
@@ -373,17 +384,13 @@ export default function ShipmentTaple() {
             <form
               onSubmit={(e) => {
                 handleCreateShipment(e);
-                // إغلاق النافذة بعد الإرسال
                 setNewCreateModel(false);
               }}
               className="p-6 overflow-y-auto space-y-4 flex-1"
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* الحقول المطلوبة */}
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground">
-                    اسم العميل *
-                  </label>
+                  <label className="text-sm font-medium text-foreground">اسم العميل *</label>
                   <input
                     type="text"
                     required
@@ -393,11 +400,8 @@ export default function ShipmentTaple() {
                     placeholder="مثال: أحمد محمد"
                   />
                 </div>
-
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground">
-                    رقم الهاتف *
-                  </label>
+                  <label className="text-sm font-medium text-foreground">رقم الهاتف *</label>
                   <input
                     type="text"
                     required
@@ -405,14 +409,11 @@ export default function ShipmentTaple() {
                     onChange={(e) => setNewCustomerPhone(e.target.value)}
                     className="w-full bg-background border border-input px-3 py-2 rounded-lg focus:ring-2 focus:ring-primary outline-none"
                     placeholder="09X XXX XXXX"
-                    dir="ltr"
+                    dir="rtl"
                   />
                 </div>
-
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground">
-                    العنوان *
-                  </label>
+                  <label className="text-sm font-medium text-foreground">العنوان *</label>
                   <input
                     type="text"
                     required
@@ -422,11 +423,8 @@ export default function ShipmentTaple() {
                     placeholder="المدينة، المنطقة"
                   />
                 </div>
-
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground">
-                    رقم التتبع *
-                  </label>
+                  <label className="text-sm font-medium text-foreground">رقم التتبع *</label>
                   <input
                     type="text"
                     required
@@ -436,61 +434,40 @@ export default function ShipmentTaple() {
                     placeholder="SH-..."
                   />
                 </div>
-
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground">
-                    سعر الطلبية (LYD) *
-                  </label>
+                  <label className="text-sm font-medium text-foreground">سعر الطلبية (LYD) *</label>
                   <input
                     type="number"
                     required
                     value={newOrderPrice}
-                    onChange={(e) =>
-                      setNewOrderPrice(
-                        e.target.value ? Number(e.target.value) : "",
-                      )
-                    }
+                    onChange={(e) => setNewOrderPrice(e.target.value ? Number(e.target.value) : "")}
                     className="w-full bg-background border border-input px-3 py-2 rounded-lg focus:ring-2 focus:ring-primary outline-none"
                     placeholder="0.00"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground">
-                    عدد القطع طلبية *
-                  </label>
+                  <label className="text-sm font-medium text-foreground">عدد القطع طلبية *</label>
                   <input
                     type="number"
                     required
                     value={newItemsCount}
-                    onChange={(e) =>
-                      setNewItemsCount(
-                        e.target.value ? Number(e.target.value) : "",
-                      )
-                    }
+                    onChange={(e) => setNewItemsCount(e.target.value ? Number(e.target.value) : "")}
                     className="w-full bg-background border border-input px-3 py-2 rounded-lg focus:ring-2 focus:ring-primary outline-none"
-                    placeholder="0.00"
+                    placeholder="0"
                   />
                 </div>
-
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground">
-                    تكلفة الشحن (اختياري)
-                  </label>
+                  <label className="text-sm font-medium text-foreground">تكلفة الشحن (اختياري)</label>
                   <input
                     type="number"
                     value={newShippingCost}
-                    onChange={(e) =>
-                      setNewShippingCost(
-                        e.target.value ? Number(e.target.value) : "",
-                      )
-                    }
+                    onChange={(e) => setNewShippingCost(e.target.value ? Number(e.target.value) : "")}
                     className="w-full bg-background border border-input px-3 py-2 rounded-lg focus:ring-2 focus:ring-primary outline-none"
                     placeholder="0.00"
                   />
                 </div>
               </div>
 
-              {/* أزرار الحفظ والإلغاء */}
               <div className="pt-6 mt-6 border-t border-border flex justify-end gap-3">
                 <button
                   type="button"
@@ -512,12 +489,127 @@ export default function ShipmentTaple() {
       )}
 
       {/* ========================================= */}
-      {/* 2. منطقة الجدول (Table Area) */}
+      {/* 3. نافذة تعديل الشحنة المنبثقة (Edit Modal) ✨ */}
+      {/* ========================================= */}
+      {isEditModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+          <div className="bg-card border border-border w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div className="p-6 border-b border-border flex justify-between items-center bg-muted/10">
+              <h2 className="text-xl font-bold text-foreground">
+                ✏️ تعديل بيانات الشحنة
+              </h2>
+              <button
+                onClick={cancelEdit}
+                className="text-muted-foreground hover:text-destructive transition-colors p-1"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (editingShipmentId) handleUpdateShipment(editingShipmentId);
+              }}
+              className="p-6 overflow-y-auto space-y-4 flex-1"
+            >
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-foreground">اسم العميل</label>
+                  <input
+                    type="text"
+                    value={editCustomerName}
+                    onChange={(e) => setEditCustomerName(e.target.value)}
+                    className="w-full bg-background border border-input px-3 py-2 rounded-lg focus:ring-2 focus:ring-primary outline-none"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-foreground">رقم الهاتف</label>
+                  <input
+                    type="text"
+                    value={editCustomerPhone}
+                    onChange={(e) => setEditCustomerPhone(e.target.value)}
+                    className="w-full bg-background border border-input px-3 py-2 rounded-lg focus:ring-2 focus:ring-primary outline-none"
+                    dir="ltr"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-foreground">رقم التتبع</label>
+                  <input
+                    type="text"
+                    value={editTrackingCode}
+                    onChange={(e) => setEditTrackingCode(e.target.value)}
+                    className="w-full bg-background border border-input px-3 py-2 rounded-lg focus:ring-2 focus:ring-primary outline-none"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-foreground">الإجمالي (LYD)</label>
+                  <input
+                    type="number"
+                    value={editOrderPrice}
+                    onChange={(e) => setEditOrderPrice(e.target.value ? Number(e.target.value) : "")}
+                    className="w-full bg-background border border-input px-3 py-2 rounded-lg focus:ring-2 focus:ring-primary outline-none"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-foreground">عدد القطع</label>
+                  <input
+                    type="number"
+                    value={editItemsCount}
+                    onChange={(e) => setEditItemsCount(e.target.value ? Number(e.target.value) : "")}
+                    className="w-full bg-background border border-input px-3 py-2 rounded-lg focus:ring-2 focus:ring-primary outline-none"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-foreground">حالة الشحنة</label>
+                  <select
+                    value={editStatus}
+                    onChange={(e) => setEditStatus(e.target.value as ShipmentStatus)}
+                    className="w-full bg-background border border-input px-3 py-2 rounded-lg focus:ring-2 focus:ring-primary outline-none cursor-pointer"
+                  >
+                    <option value="UNDER_REVIEW">قيد المراجعة</option>
+                    <option value="CONFIRMED">تم التأكيد</option>
+                    <option value="PROCESSING">تجهيز شي إن</option>
+                    <option value="SHIPPED_FROM_ORIGIN">غادرت مطار مخازن شي ان</option>
+                    <option value="IN_UAE">وصلت الإمارات</option>
+                    <option value="TO_LIBYA">في الطريق لليبيا</option>
+                    <option value="IN_LIBYA">وصلت ليبيا</option>
+                    <option value="IN_TRIPOLI">وصلت طرابلس</option>
+                    <option value="CUSTOMS_CLEARANCE">تخليص جمركي</option>
+                    <option value="CUSTOMS_CLEARED">تم التخليص</option>
+                    <option value="AT_WAREHOUSE">في المخزن</option>
+                    <option value="WITH_COURIER">مع المندوب</option>
+                    <option value="OUT_FOR_DELIVERY">جاري التوصيل</option>
+                    <option value="DELIVERED">تم التسليم</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="pt-6 mt-6 border-t border-border flex justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={cancelEdit}
+                  className="px-6 py-2 rounded-lg font-medium bg-muted text-muted-foreground hover:bg-muted/80 transition-colors"
+                >
+                  إلغاء
+                </button>
+                <button
+                  type="submit"
+                  className="px-6 py-2 rounded-lg font-medium bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
+                >
+                  حفظ التعديلات
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================= */}
+      {/* 4. منطقة الجدول (Table Area) */}
       {/* ========================================= */}
       <div className="bg-card rounded-xl border border-border overflow-x-auto">
-        {/* أضفنا whitespace-nowrap لمنع تداخل النصوص في الشاشات الصغيرة */}
         <table className="w-full text-right border-collapse whitespace-nowrap">
-          {/* رأس الجدول (عناوين الأعمدة) */}
           <thead className="bg-muted/50 border-b border-border text-muted-foreground text-sm">
             <tr>
               <th className="p-4 font-medium">رقم الشحنة</th>
@@ -529,144 +621,33 @@ export default function ShipmentTaple() {
             </tr>
           </thead>
 
-          {/* جسم الجدول (البيانات الحقيقية) - نفتح tbody واحد فقط! */}
           <tbody className="divide-y divide-border">
-            {/* 1. حالة التحميل (Loading) */}
             {isLoading ? (
               <tr>
-                <td
-                  colSpan={6}
-                  className="p-8 text-center text-muted-foreground font-medium"
-                >
+                <td colSpan={6} className="p-8 text-center text-muted-foreground font-medium">
                   جاري تحميل الشحنات... ⏳
                 </td>
               </tr>
-            ) : /* 2. حالة وجود خطأ (Error) */
-            error ? (
+            ) : error ? (
               <tr>
-                <td
-                  colSpan={6}
-                  className="p-8 text-center text-destructive font-medium"
-                >
+                <td colSpan={6} className="p-8 text-center text-destructive font-medium">
                   حدث خطأ في جلب البيانات: {error}
                 </td>
               </tr>
-            ) : /* 3. حالة عدم وجود شحنات (Empty) */
-            filteredShipments.length === 0 ? (
+            ) : filteredShipments.length === 0 ? (
               <tr>
-                <td
-                  colSpan={6}
-                  className="p-8 text-center text-muted-foreground"
-                >
+                <td colSpan={6} className="p-8 text-center text-muted-foreground">
                   لا توجد شحنات لعرضها حالياً.
                 </td>
               </tr>
             ) : (
-              /* 4. حالة النجاح: رسم الشحنات الحقيقية (Success) */
               filteredShipments.map((shipment) => {
                 const badge = getStatusBadge(shipment.status);
 
-                // =========================================
-                // أ. وضع التعديل (Edit Mode)
-                // =========================================
-                if (editingShipmentId === shipment.id) {
-                  return (
-                    <tr key={shipment.id} className="bg-muted/20">
-                      <td className="p-4">
-                        <input
-                          type="text"
-                          value={editTrackingCode}
-                          onChange={(e) => setEditTrackingCode(e.target.value)}
-                          className="w-full bg-background border border-input text-foreground px-2 py-1 rounded text-sm focus:ring-1 focus:ring-ring"
-                          placeholder="رقم التتبع"
-                        />
-                      </td>
-                      <td className="p-4 space-y-2">
-                        <input
-                          type="text"
-                          value={editCustomerName}
-                          onChange={(e) => setEditCustomerName(e.target.value)}
-                          className="w-full bg-background border border-input text-foreground px-2 py-1 rounded text-sm focus:ring-1 focus:ring-ring"
-                          placeholder="اسم العميل"
-                        />
-                        <input
-                          type="text"
-                          value={editCustomerPhone}
-                          onChange={(e) => setEditCustomerPhone(e.target.value)}
-                          className="w-full bg-background border border-input text-foreground px-2 py-1 rounded text-sm focus:ring-1 focus:ring-ring mt-2"
-                          placeholder="رقم الهاتف"
-                          dir="ltr"
-                        />
-                      </td>
-                      <td className="p-4">
-                        <input
-                          type="number"
-                          value={editOrderPrice}
-                          onChange={(e) =>
-                            setEditOrderPrice(
-                              e.target.value ? Number(e.target.value) : "",
-                            )
-                          }
-                          className="w-full bg-background border border-input text-foreground px-2 py-1 rounded text-sm focus:ring-1 focus:ring-ring"
-                          placeholder="الإجمالي"
-                        />
-                      </td>
-                      <td className="p-4 text-center">
-                        <select
-                          value={editStatus}
-                          onChange={(e) =>
-                            setEditStatus(e.target.value as ShipmentStatus)
-                          }
-                          className="w-full bg-background border border-input text-foreground px-2 py-1 rounded text-sm focus:ring-1 focus:ring-ring text-center"
-                        >
-                          <option value="UNDER_REVIEW">قيد المراجعة</option>
-                          <option value="DELIVERED">تم التسليم</option>
-                          {/* أضف باقي الحالات التي تحتاجها في التعديل هنا */}
-                        </select>
-                      </td>
-                       <td className="p-4 text-center">
-                        <select
-                          value={editStatus}
-                          onChange={(e) =>
-                            setEditStatus(e.target.value as ShipmentStatus)
-                          }
-                          className="w-full bg-background border border-input text-foreground px-2 py-1 rounded text-sm focus:ring-1 focus:ring-ring text-center"
-                        >
-                          <option value="UNDER_REVIEW">قيد المراجعة</option>
-                          <option value="DELIVERED">تم التسليم</option>
-                          {/* أضف باقي الحالات التي تحتاجها في التعديل هنا */}
-                        </select>
-                      </td>
-                      <td className="p-4">
-                        <div className="flex justify-center items-center gap-2">
-                          <button
-                            onClick={() => handleUpdateShipment(shipment.id)}
-                            className="p-2 text-primary hover:bg-primary/10 transition-colors rounded-lg font-bold"
-                            title="حفظ"
-                          >
-                            ✅
-                          </button>
-                          <button
-                            onClick={cancelEdit}
-                            className="p-2 text-destructive hover:bg-destructive/10 transition-colors rounded-lg font-bold"
-                            title="إلغاء"
-                          >
-                            ❌
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                }
-
-                // =========================================
-                // ب. وضع العرض (View Mode)
-                // =========================================
+                // لقد تم إزالة وضع التعديل (Edit Mode) من هنا لأننا نقلناه للنافذة المنبثقة
+                
                 return (
-                  <tr
-                    key={shipment.id}
-                    className="hover:bg-muted/10 transition-colors"
-                  >
+                  <tr key={shipment.id} className="hover:bg-muted/10 transition-colors">
                     {/* رقم الشحنة */}
                     <td className="p-4">
                       <div className="font-medium text-foreground">
@@ -679,20 +660,19 @@ export default function ShipmentTaple() {
                       <div className="font-medium text-foreground">
                         {shipment.customerName}
                       </div>
-                      <div
-                        className="text-xs text-muted-foreground mt-1"
-                        dir="ltr"
-                      >
+                      <div className="text-xs text-muted-foreground mt-1" dir="rtl">
                         {shipment.customerPhone}
                       </div>
                     </td>
 
-                    {/* الإجمالي */}
+                    {/* عدد القطع */}
                     <td className="p-4">
                       <div className="font-medium text-foreground">
-                         {shipment.itemsCount} 
+                        {shipment.itemsCount}
                       </div>
                     </td>
+                    
+                    {/* الإجمالي */}
                     <td className="p-4">
                       <div className="font-medium text-foreground">
                         LYD {shipment.orderPrice}
@@ -704,33 +684,53 @@ export default function ShipmentTaple() {
                       )}
                     </td>
 
-                    {/* الحالة (بالبادج الملون) */}
+                    {/* الحالة */}
                     <td className="p-4 text-center">
-                      <span
-                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${badge.classes}`}
-                      >
+                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${badge.classes}`}>
                         {badge.label}
                       </span>
                     </td>
 
-                    {/* الإجراءات (زر التعديل والحذف) */}
-                    <td className="p-4">
-                      <div className="flex justify-center items-center gap-2">
-                        <button
-                          onClick={() => startEditing(shipment)}
-                          className="p-2 text-muted-foreground hover:text-primary transition-colors rounded-lg hover:bg-muted"
-                          title="تعديل"
-                        >
-                          ✏️
-                        </button>
-                        <button
-                          onClick={() => handleDeleteShipment(shipment.id)}
-                          className="p-2 text-muted-foreground hover:text-destructive transition-colors rounded-lg hover:bg-destructive/10"
-                          title="حذف"
-                        >
-                          🗑️
-                        </button>
-                      </div>
+                    {/* الإجراءات (زر الثلاث نقاط) ✨ */}
+                    <td className="p-4 text-center relative">
+                      <button
+                        onClick={() => setOpenMenuId(openMenuId === shipment.id ? null : shipment.id)}
+                        className="p-2 text-muted-foreground hover:bg-muted transition-colors rounded-full"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <circle cx="12" cy="12" r="1"></circle>
+                          <circle cx="12" cy="5" r="1"></circle>
+                          <circle cx="12" cy="19" r="1"></circle>
+                        </svg>
+                      </button>
+
+                      {openMenuId === shipment.id && (
+                        <>
+                          <div 
+                            className="fixed inset-0 z-40" 
+                            onClick={() => setOpenMenuId(null)}
+                          ></div>
+                          
+                          <div className="absolute left-6 top-12 mt-1 w-36 bg-card border border-border rounded-xl shadow-lg z-50 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-100">
+                            <button
+                              onClick={() => startEditing(shipment)}
+                              className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-right text-foreground hover:bg-muted transition-colors"
+                            >
+                              <span>✏️</span> تعديل
+                            </button>
+                            <div className="h-[1px] w-full bg-border"></div>
+                            <button
+                              onClick={() => {
+                                handleDeleteShipment(shipment.id);
+                                setOpenMenuId(null);
+                              }}
+                              className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-right text-destructive hover:bg-destructive/10 transition-colors"
+                            >
+                              <span>🗑️</span> حذف
+                            </button>
+                          </div>
+                        </>
+                      )}
                     </td>
                   </tr>
                 );
